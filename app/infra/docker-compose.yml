@@ -1,3 +1,8 @@
+ codex/initialize-repository-and-docker-compose-setup-4wouwp
+
+version: "3.9"
+
+ main
 services:
   db:
     image: postgres:15
@@ -19,11 +24,15 @@ services:
       - ../api/.env.example
     depends_on:
       - db
+ codex/initialize-repository-and-docker-compose-setup-4wouwp
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
       interval: 5s
       timeout: 3s
       retries: 10
+
+      - orchestrator
+ main
     ports:
       - "3001:3000"
 
@@ -45,12 +54,18 @@ services:
     env_file:
       - ../orchestrator/.env.example
     depends_on:
+ codex/initialize-repository-and-docker-compose-setup-4wouwp
       api:
         condition: service_healthy
       rng:
         condition: service_started
       db:
         condition: service_started
+
+      - rng
+      - api
+      - db
+ main
 
   rng:
     build:

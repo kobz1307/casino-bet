@@ -1,6 +1,10 @@
 'use client';
 
+ codex/initialize-repository-and-docker-compose-setup-4wouwp
 import { useState, type FormEvent } from 'react';
+
+import { useMemo, useState } from 'react';
+ main
 
 function sha256Hex(input: string) {
   const encoder = new TextEncoder();
@@ -17,7 +21,11 @@ export default function ProofPage() {
   const [hash, setHash] = useState<string | null>(null);
   const disabled = !serverSeed || !salt;
 
+ codex/initialize-repository-and-docker-compose-setup-4wouwp
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+ main
     event.preventDefault();
     const digest = await sha256Hex(`${serverSeed}:${salt}`);
     setHash(digest);
