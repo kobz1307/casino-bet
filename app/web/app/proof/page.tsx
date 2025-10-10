@@ -1,6 +1,4 @@
 'use client';
-
- codex/initialize-repository-and-docker-compose-setup-4wouwp
 import { useState, type FormEvent } from 'react';
 
 import { useMemo, useState } from 'react';
@@ -20,8 +18,6 @@ export default function ProofPage() {
   const [salt, setSalt] = useState('');
   const [hash, setHash] = useState<string | null>(null);
   const disabled = !serverSeed || !salt;
-
- codex/initialize-repository-and-docker-compose-setup-4wouwp
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {

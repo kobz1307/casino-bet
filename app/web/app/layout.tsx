@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
- codex/initialize-repository-and-docker-compose-setup-4wouwp
 import type { ReactNode } from 'react';
 
 import { Footer } from '../components/Footer';
@@ -14,8 +13,6 @@ export const metadata: Metadata = {
   title: 'CryptoBet Arena',
   description: 'Платформа интерактивных пари с честным commit-reveal механизмом.'
 };
-
- codex/initialize-repository-and-docker-compose-setup-4wouwp
 interface RootLayoutProps {
   children: ReactNode;
 }

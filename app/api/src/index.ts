@@ -1,5 +1,5 @@
 import Fastify from 'fastify';
-import websocket from 'fastify-websocket';
+import fastifyWebsocket from '@fastify/websocket';
 
 const PORT = Number(process.env.PORT ?? 3000);
 
@@ -10,7 +10,7 @@ async function buildServer() {
     }
   });
 
-  await app.register(websocket);
+  await app.register(fastifyWebsocket);
 
   app.get('/health', async () => ({ status: 'ok' }));
 
