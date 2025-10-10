@@ -12,3 +12,5 @@ docker-compose.override.yml
 coverage/
 .tmp/
 .DS_Store
+*.bak
+node_modules
