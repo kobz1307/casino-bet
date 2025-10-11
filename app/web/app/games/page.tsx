@@ -1,36 +1,28 @@
-const games = [
-  { slug: 'roulette-fx', title: 'Roulette-FX', description: 'Европейская рулетка с прозрачным commit-reveal.' },
-  { slug: 'card-fx-21', title: 'Card-FX: 21 Arena', description: 'Дуэльные блэкджек-раунды без дилера.' },
-  { slug: 'dice-fx', title: 'Dice-FX', description: 'Два кубика, рассчитанные по seed:salt.' },
-  { slug: 'crash-fx', title: 'Crash-FX', description: 'Рост коэффициента до взрыва.' },
-  { slug: 'spin-fx', title: 'Spin-FX', description: 'Трёхбарабанный слот с настраиваемыми выплатами.' },
-  { slug: 'coin-fx', title: 'Coin-FX', description: 'Орел или решка из первого бита хэша.' },
-  { slug: 'hi-lo-fx', title: 'Hi-Lo-FX', description: 'Угадай, выше или ниже следующая карта.' },
-  { slug: 'poker-fx', title: 'Poker-FX (High Card)', description: 'Сравнение старшинства карт для двух рук.' },
-  { slug: 'penalty-fx', title: 'Penalty-FX', description: 'Исход удара: гол, сейв или мимо.' },
-  { slug: 'knockout-fx', title: 'Knockout-FX', description: 'Победитель и раунд в формате MMA.' },
-  { slug: 'ring-fx', title: 'Ring-FX', description: 'Очковый поединок и судейское решение.' }
-];
+import Link from 'next/link';
+
+import { GameCard } from '@/components/GameCard';
+import { games } from '@/lib/games';
 
 export default function GamesPage() {
   return (
-    <section className="space-y-6">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-semibold">Игровая арена</h1>
-        <p className="text-[color:var(--muted)]">Каталог дисциплин бета-версии CryptoBet Arena.</p>
+    <div className="games">
+      <header className="games__header">
+        <span className="games__eyebrow">Каталог игр</span>
+        <h1 className="games__title">Выберите дисциплину CryptoBet Arena</h1>
+        <p className="games__copy">
+          Каждый раунд длится 30 секунд: commit публикуется мгновенно, за 5 секунд до конца наступает lock, затем reveal раскрывает
+          seed, nonce и результат. Кликните карточку, чтобы открыть live-страницу игры.
+        </p>
       </header>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="games__grid">
         {games.map((game) => (
-          <a
-            key={game.slug}
-            href={`/games/${game.slug}`}
-            className="flex flex-col gap-2 rounded-xl border border-[color:var(--line)] bg-[color:var(--panel)] p-4 transition hover:border-[color:var(--accent)]"
-          >
-            <span className="text-lg font-medium">{game.title}</span>
-            <span className="text-sm text-[color:var(--muted)]">{game.description}</span>
-          </a>
+          <GameCard key={game.slug} game={game} />
         ))}
       </div>
-    </section>
+      <div className="games__footer">
+        <span>Нужна правовая информация?</span>
+        <Link href="/legal">Перейти в раздел Legal →</Link>
+      </div>
+    </div>
   );
 }
